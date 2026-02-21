@@ -1,16 +1,39 @@
 import React from "react";
+import { useState, useRef } from "react";
+
+// let timer;
 
 const TimerChallenge = ({ title, targetTime }) => {
+  const [timerStarted, setTimerStarted] = useState(false);
+  const [timerExpired, setTimerExpired] = useState(false);
+  const timer = useRef();
+
+  function handleStart() {
+    timer.current = setTimeout(() => {
+      setTimerExpired(true);
+    }, targetTime * 1000);
+    setTimerStarted(true);
+  }
+
+  function handleStop() {
+    clearTimeout(timer.current);
+  }
+
   return (
     <section className="challenge">
-      <h2>title</h2>
+      <h2>{title}</h2>
+      {timerExpired && <p>You Lost</p>}
       <p className="challenge-time">
         {targetTime} second{targetTime > 1 ? "s" : ""}
       </p>
       <p>
-        <button>Start Challenge</button>
+        <button onClick={timerStarted ? handleStop : handleStart}>
+          {timerStarted ? "Stop" : "Start"} Challenge
+        </button>
       </p>
-      <p className="">Timer is running... / Timer inactive</p>
+      <p className={timerStarted ? "active" : ""}>
+        {timerStarted ? "Timer is running..." : "Timer inactive"}
+      </p>
     </section>
   );
 };
